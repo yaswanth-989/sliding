@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sliding Demo</title>
+    <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+    <header>
+        <label id="L1">Sliding - Slide 1</label>
+
+    </header>
+    <section>
+        <div class="Slides" id="Slides">
+            <div class="Slide s1"></div>
+            <div class="Slide s2"></div>
+            <div class="Slide s3"></div>
+            <div class="Slide s4"></div>
+
+        </div>
+    </section>
+    <footer>Designed by Yaswanth J </footer>
+
+</body>
+<script>
+    let slideIndex=1, slidecount=4;
+    function autoSlide(){
+        let nextSlide = (slideIndex++) % slidecount;
+        document.getElementById("Slides").style.transform = `translateX(-${nextSlide * 100}%)`;
+         document.getElementById("L1").innerHTML = `Sliding - Slide ${nextSlide + 1}`;
+    }
+    window.onload = function(){
+        setInterval(autoSlide, 3000);
+    }
+</script>
+</html>
